@@ -12,6 +12,7 @@ This section brainstorms ideas for the major components of the system.
 
 The system will be developed using a Watec camera and an Osprey video card. It's likely that [Video4Linux](https://en.wikipedia.org/wiki/Video4Linux) will be used to interface with the camera and handle the video signal.
 
+
 ## Real time image processing
 
 OpenCV may come in handy for performing the image processing. Care will need to be taken to determine what is the most efficient way to process the images from the video feed, i.e. on the GPU or CPU, in RAM or CPU cache or something.
