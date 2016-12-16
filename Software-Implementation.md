@@ -2,7 +2,18 @@ This page concerns the software implementation, e.g. the selection of particular
 
 # Programming language
 
-C++ seems like the best option for speed and efficiency, and interfacing with the camera (which is much harder in e.g. Java due to lack of hardware support).
+Making the right choice of programming language is important. Desirable features include:
+ - Ease of interfacing with the camera
+ - Speed
+ - Support for multi-threading
+ - Ability to build GUIs
+ - Maintainability
+ - Platform independence
+
+Some possible choices of language are:
+ - C++
+ - Java
+ - Python
 
 # Useful C++ libraries
 
