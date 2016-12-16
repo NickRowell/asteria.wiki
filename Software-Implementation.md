@@ -47,6 +47,10 @@ The [Boost C++ libraries](https://en.wikipedia.org/wiki/Boost_(C%2B%2B_libraries
 
 [Qt](https://www.qt.io/) is probably the best GUI toolkit.
 
+## Code commenting and documentation
+
+[Doxygen](http://www.stack.nl/~dimitri/doxygen/index.html) seems like the best option for code commenting with documentation support.
+
 # Java
 
 Historically Java has lacked support for certain native hardware like cameras. The situation seems to be different these days and there are projects like V4L4J (Video4Linux For Java) available that provide an interface via JNI to the native V4L drivers.
