@@ -25,6 +25,23 @@ V4L2 elements can be included in source code by including the [V4L2 header file]
 
     #include <linux/videodev2.h>
 
+The package v4l-utils provides some additional command line tools that can be useful. This is installed using
+
+    sudo apt-get install v4l-utils
+
+For example, the program v4l2-ctl can be used to retrieve information on the image and pixel formats supported by connected camera devices:
+
+    $ v4l2-ctl -d /dev/video0 --list-formats-ext
+    ioctl: VIDIOC_ENUM_FMT
+	Index       : 0
+	Type        : Video Capture
+	Pixel Format: 'YUYV'
+	Name        : YUV 4:2:2 (YUYV)
+		Size: Discrete 640x480
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+     ...
+
 ## OpenCV
 
 The OpenCV (Computer Vision) library provides implementations of many image processing algorithms. It also provides some good infrastructure for handling images in different formats.
