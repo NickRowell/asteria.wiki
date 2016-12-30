@@ -1,21 +1,18 @@
-This page concerns the software implementation, e.g. the selection of particular technologies, the choice of language and libraries to use.
+This page contains notes related to the software implementation of MeteorCapture, and some of the main technologies used.
 
 # Programming language
 
-Making the right choice of programming language is important. Desirable features include:
- - Ease of interfacing with the camera
- - Speed
- - Support for multi-threading
- - Ability to build GUIs
- - Maintainability
- - Platform independence
+I chose C++ as the main programming language for MeteorCapture. This was a trade off based on the following features:
 
-Some possible choices of language are:
- - C++
- - Java
- - Python
+Advantages:
+ - Native support for camera integration using Video4Linux
+ - Enables fast and efficient code, which is necessary for real-time processing
+ - Recent C++ versions (e.g. C++11) provide multithreading capabilities
+ - Good GUI integration using Qt
 
-# C++
+Disadvantages:
+ - Not platform independent; binds MeteorCapture to Linux
+ - Challenging development
 
 ## Video4Linux
 
@@ -64,10 +61,6 @@ The [Boost C++ libraries](https://en.wikipedia.org/wiki/Boost_(C%2B%2B_libraries
 
 [Qt](https://www.qt.io/) is probably the best GUI toolkit.
 
-## Code commenting and documentation
+## Code commenting and documentation using Doxygen
 
-[Doxygen](http://www.stack.nl/~dimitri/doxygen/index.html) seems like the best option for code commenting with documentation support.
-
-# Java
-
-Historically Java has lacked support for certain native hardware like cameras. The situation seems to be different these days and there are projects like V4L4J (Video4Linux For Java) available that provide an interface via JNI to the native V4L drivers.
+The [Doxygen](http://www.stack.nl/~dimitri/doxygen/index.html) program provides automated documentation for C++ projects, much in the same way that Javadoc does for Java.
