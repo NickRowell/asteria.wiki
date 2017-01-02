@@ -2,20 +2,6 @@ The MeteorCapture project aims to develop a piece of software for meteor videogr
 
 Many auxiliary processes will be included, for example to maintain an up-to-date geometric and photometric calibration of the camera. The user will be presented with a high level GUI showing the current video signal and various diagnostics. An internet connection will be used to enable remote monitoring and control of the system.
 
-# Major Components
-
-This section brainstorms ideas for the major components of the system.
-
-## Timekeeping
-
-Accurate timekeeping is important for reference star matching, identifying events in common between different observing sites, and for transforming to the Solar system reference frame. Some tool is required to keep the system clock calibrated.
-
-
-## Data sharing between cameras
-
-One system is designated the 'master' and receives the results from the others to perform the trajectory analysis. How to identify multiple trails belonging to the same meteor?
-Detection time offsets. In real time, or at end of night when observations complete?
-
 # Improvements over existing software
 
  - instant realtime analysis
