@@ -6,85 +6,15 @@ Many auxiliary processes will be included, for example to maintain an up-to-date
 
 This section brainstorms ideas for the major components of the system.
 
-# Camera frontend
-
-## Video Signal Capture
-
-The system will be developed using a Watec camera and an Osprey video card. It's likely that [Video4Linux](https://en.wikipedia.org/wiki/Video4Linux) will be used to interface with the camera and handle the video signal.
-
-
-## Real time image processing
-
-OpenCV may come in handy for performing the image processing. Care will need to be taken to determine what is the most efficient way to process the images from the video feed, i.e. on the GPU or CPU, in RAM or CPU cache or something.
-
-## Image format
-
-For each frame, the system will need to know the precise start and end of the exposure. For interlaced scan images (such as those taken by the Watec cameras) this may be tricky.
-
-## Detection mask
-
-Need to enable the user to mask parts of the image that contain obstructions
-
-## Hot pixels
-
-Some process to detect and track hot pixels would be useful, so they can be masked off in the analysis.
-
-## Event triggering algorithm
-
-How will meteor events be detected? What algorithm will be applied to the images to identify these events?
-
-## Object centroiding
-
-The image centroiding algorithm is an important part of the astrometric reduction for extracting the most data from the noisy images. Simple centre-of-flux may not be sophisticated enough. Might need to do some PSF fitting.
-
-## Other image preprocessing
-
-Flatfielding? Bias/dark frame subtraction?
-
 ## Timekeeping
 
 Accurate timekeeping is important for reference star matching, identifying events in common between different observing sites, and for transforming to the Solar system reference frame. Some tool is required to keep the system clock calibrated.
 
-# Output data format
-
-What kind of model do we fit to the meteor trail? Something more sophisticated than the 'plane-intersection' method certainly. Essentially we need to parameterize the direction to the meteor as a function of time.
-Do we write an XML/AVI file to enable interfacing with UFOCapture etc?
-
-# Model of 3D meteor path
-
-Ballistic with aerodynamic drag? Fragmentation? Uncertainty? Asymptotic trajectory gives orbit.
-
-# Coordinate systems
-
-Accurate and clear definition of the different reference systems involved is important.
-
-## Earth centred reference frame
-
-Origin at the centre of the Earth; rotates with the Earth (so non-inertial). Accurate timekeeping is required in order to transform between the rotation Earth frame and the Solar System Barycentric Frame.
-
-## Solar System Barycentric Coordinate Frame
-
-Origin at the Solar system barycentre. Orientated to align with the ICRF (?)
-
-## Earth ephemeris
-
-Use the JPL development ephemeris, possibly with CSPICE interface to obtain Earth positions at certain times.
-
-# Backend procedures
 
 ## Data sharing between cameras
 
 One system is designated the 'master' and receives the results from the others to perform the trajectory analysis. How to identify multiple trails belonging to the same meteor?
 Detection time offsets. In real time, or at end of night when observations complete?
-
-## Landing site estimation
-
-Need wind data somehow. Also terrain map etc, maybe by interfacing with Google maps...? Is a 3D topographic map available?
-
-# Visualisations
-
-Integration with Google Maps.
-Integration with Ordnance Survey, e.g. to provide map grid reference of landing site.
 
 # Improvements over existing software
 
