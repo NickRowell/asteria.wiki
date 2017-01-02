@@ -45,28 +45,6 @@ Flatfielding? Bias/dark frame subtraction?
 
 Accurate timekeeping is important for reference star matching, identifying events in common between different observing sites, and for transforming to the Solar system reference frame. Some tool is required to keep the system clock calibrated.
 
-# Camera Calibration
-
-## Intrinsic parameters [focal length, principal point, radial distortion]
-
-The initial camera model will be that of a pinhole camera with radial distortion. Other types of model (e.g. fisheye) can be included with relative ease: the idea is that this is modular and can be swapped out in order to support different types of camera.
-
-The intrinsic parameters can be constrained using observations of reference stars, provided a reasonable initial guess. The system will use an internal catalogue of bright stars (Tycho-2 + Hipparcos?).
-
-## Extrinsic parameters [location, orientation]
-
-The orientation of the camera can be constrained using observations of reference stars, provided a reasonable initial guess. The location in the Earth-centred reference frame cannot be constrained from single site observations, and must be supplied by the user.
-
-Note that when merging observations from several sites and solving for the triangulation of the meteor trajectory, it could be possible to additionally solve for the precise relative locations of the different cameras, perhaps giving more accurate location than can be obtained from GPS etc. It might also be worth doing simultaneous solutions for multiple meteor events to provide better constraint on the camera locations in the network.
-
-## Photometric calibration
-
-
-
-## Calibration process
-
-It's likely that a running calibration will be used to allow for gradual evolution in the calibration, i.e. every ten minutes or so a selection of images will be used to solve for the camera calibration parameters, which will be merged with a running solution in a Kalman-filter-like process so that individual noisy or unconstrained solutions can be filtered and the current 'best guess' solution is always available.
-
 # Output data format
 
 What kind of model do we fit to the meteor trail? Something more sophisticated than the 'plane-intersection' method certainly. Essentially we need to parameterize the direction to the meteor as a function of time.
