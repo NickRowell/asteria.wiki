@@ -1,0 +1,1 @@
+Accurate timekeeping is important for reference star matching, identifying events in common between different observing sites, and for transforming to the Solar system reference frame. Some tool is required to keep the system clock calibrated.
