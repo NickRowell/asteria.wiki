@@ -2,9 +2,19 @@ The MeteorCapture project aims to develop a piece of software for meteor videogr
 
 Many auxiliary processes will be included, for example to maintain an up-to-date geometric and photometric calibration of the camera. The user will be presented with a high level GUI showing the current video signal and various diagnostics. An internet connection will be used to enable remote monitoring and control of the system.
 
-# Improvements over existing software
+# Essential features
+ - Both GUI and command line interface
+ - Easy to use for non-experts
+ - Option to view video feed in real time
+ - Save raw and annotated video clips
+ - Integrate and automate the camera calibration in the real time analysis
 
- - instant realtime analysis
- - improved camera calibration
- - improved triangulation based on better centroiding and trajectory model
+# Desirable features
+ - Cross platform (Linux & Windows)
+ - Nice visualisations via integration with Google Maps etc
+
+# Improvements over existing software
+ - instant real time analysis
+ - improved and automated camera calibration
+ - improved and automated triangulation based on better centroiding and trajectory model
 
