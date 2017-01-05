@@ -14,7 +14,7 @@ Many auxiliary processes will be included, for example to maintain an up-to-date
  - Nice visualisations via integration with Google Maps etc
 
 # Improvements over existing software
- - instant real time analysis
- - improved and automated camera calibration
- - improved and automated triangulation based on better centroiding and trajectory model
+ - Instant real time analysis
+ - Improved and automated camera calibration
+ - Improved and automated triangulation based on better centroiding and trajectory model
 
