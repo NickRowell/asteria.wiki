@@ -10,7 +10,7 @@ The image frame is a 2D coordinate system with axes aligned with the rows and co
 
 ## Earth centred reference frame
 
-Origin at the centre of the Earth; rotates with the Earth (so non-inertial). Accurate timekeeping is required in order to transform between the rotation Earth frame and the Solar System Barycentric Frame.
+Origin at the centre of the Earth; rotates with the Earth (so non-inertial). Accurate timekeeping is required in order to transform between the rotation Earth frame and the Solar System Barycentric Frame. Note that the longitude, latitude and altitude of the camera station need to be converted to Cartesian coordinates in the Earth centred reference frame.
 
 ## Solar System Barycentric Coordinate Frame
 
