@@ -1,3 +1,22 @@
+The camera calibration involves determining a bunch of quantities that describe various properties of the sensor, the optical system and the orientation of the camera. These can be roughly divided into the electronic, photometric and geometric calibrations as described below. To achieve accurate meteor triangulation it is essential to achieve accurate calibration of the _projective geometry_ of the camera, which relates positions in the image to directions in the three dimensional coordinate frame of the camera, and the _point spread function_, which is used to precisely measure the positions of point sources in an image. However there are many calibrations of secondary importance that should also be performed to help really optimize the system.
+
+# Calibration methodology
+
+The calibration is performed by taking multiple (baseline 61) images during a stable (no meteors or other moving objects) time. It's important that the scene is as far as possible stationary and unchanging for the duration of the calibration run. The multiple images allow characterisation of the noise properties of the sensor, and also enable a reduced-noise median image to be computed for use in the geometric and photometric calibrations.
+
+# Electronic calibration
+
+The electronic calibration is relatively limited in scope. At the present time this only covers the readout noise in the image.
+
+## Readout noise
+
+Knowledge of the readout noise is useful for setting appropriate thresholds for the detection moving objects; essentially it helps one to know whether the change in the value of a pixel from one frame to the next is due to statistical fluctuations or if it indicates that the scene is changing (e.g. due to a meteor).
+
+In scientific applications the readout noise is generally modelled as a Gaussian process. The main noise sources are assumed to be readout noise and _shot noise_, which is caused by statistical fluctuations in the number of photons received from a source and is modelled as a Poisson process. However, initial investigations with two cameras (a Watec 902H-Ultimate and Chicony Electronics webcam) suggest that these devices tend to have unspecified noise reduction algorithms built in at the hardware level, making it difficult to apply a theoretical model of the noise. In practise an empirical model may be more useful.
+
+
+
+
 # Geometric calibration
 
 The geometric calibration of the camera refers to the problem of determining the relation between points in the image frame (2D pixel coordinates) and directions in the camera frame (3D spatial coordinates), which is a three-dimensional reference frame centred on the camera and with axes pointing along the boresight and at ninety degrees to that. This calibration is necessary to determine the direction towards a meteor in the Earth-centred reference frame in order to perform the triangulation. The calibration is performed using observations of reference stars in the field of view.
