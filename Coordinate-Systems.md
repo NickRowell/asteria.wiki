@@ -1,21 +1,33 @@
 Several coordinate reference frames will be involved in the triangulation. Accurate and clear definition of the different frames involved is important.
 
-## Image frame
-
-The image frame is a 2D coordinate system with axes aligned with the rows and columns of the detector.
-
-## Camera frame
-
-3D frame with origin at the projection centre of the camera; Z axis points along the boresight (perpendicular to the detector), and the X and Y axes lie in the image frame aligned with the 'left' and 'down' directions.
-
-## Earth centred reference frame
-
-Origin at the centre of the Earth; rotates with the Earth (so non-inertial). Accurate timekeeping is required in order to transform between the rotation Earth frame and the Solar System Barycentric Frame. Note that the longitude, latitude and altitude of the camera station need to be converted to Cartesian coordinates in the Earth centred reference frame.
-
-## Solar System Barycentric Coordinate Frame
+# Barycentric Reference Frame (BCRF)
 
 Origin at the Solar system barycentre. Orientated to align with the ICRF (?)
 
-## Earth ephemeris
+# Earth Centred, Earth Fixed (ECEF)
 
-Use the JPL development ephemeris, possibly with CSPICE interface to obtain Earth positions at certain times.
+Origin at the centre of the Earth; rotates with the Earth (so non-inertial). Accurate timekeeping is required in order to transform between the rotation Earth frame and the Solar System Barycentric Frame. Note that the longitude, latitude and altitude of the camera station need to be converted to Cartesian coordinates in the Earth centred reference frame.
+
+## Conversion BCRF - ECEF
+
+To transform positions from BCRF to ECEF it's necessary to know the position of the Earth in the BCRF as well as it's current orientation. The position is determined from the Earth's ephemeris, which is provided by the JPL Development Ephemeris and accessed via CSPICE or some other interface. The orientation is determined from the sidereal time, which can be converted from the current universal time given a suitably accurate transformation law.
+
+# Topocentric Horizon (SEZ)
+
+Origin at the observer site; the fundamental plane is that of the local horizon, with principal axes pointing South, East and to the Zenith. Rotates with the Earth. This is the frame in which the azimuth and elevation of objects in the sky is measured.
+
+## Conversion ECEF - SEZ
+
+The translation is determined by the observers latitude, longitude and altitude, possibly incorporating some aspherical model of the Earth topology to provide fine corrections. The rotation is determined by the latitude and longitude, again possibly incorporating corrections for the non-spherical shape of the Earth. Only the rotation is necessary for transforming the directions to reference stars. Triangulating meteors between distributed observing sites will involve the relative positions of the sites, which can either be free parameters that are solved for, or fixed parameters determined from the ECEF-SEZ transformation.
+
+# Camera frame
+
+3D frame with origin at the projection centre of the camera; Z axis points along the boresight (perpendicular to the detector), and the X and Y axes lie in the image frame aligned with the 'left' and 'down' directions.
+
+# Image frame
+
+The image frame is a 2D coordinate system with axes aligned with the rows and columns of the detector.
+
+
+
+
