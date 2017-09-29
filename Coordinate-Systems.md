@@ -20,11 +20,11 @@ Origin at the observer site; the fundamental plane is that of the local horizon,
 
 The translation is determined by the observers latitude, longitude and altitude, possibly incorporating some aspherical model of the Earth topology to provide fine corrections. The rotation is determined by the latitude and longitude, again possibly incorporating corrections for the non-spherical shape of the Earth. Only the rotation is necessary for transforming the directions to reference stars. Triangulating meteors between distributed observing sites will involve the relative positions of the sites, which can either be free parameters that are solved for, or fixed parameters determined from the ECEF-SEZ transformation.
 
-# Camera frame
+# Camera frame (CAM)
 
 3D frame with origin at the projection centre of the camera; Z axis points along the boresight (perpendicular to the detector), and the X and Y axes lie in the image frame aligned with the 'left' and 'down' directions.
 
-# Image frame
+# Image frame (IM)
 
 The image frame is a 2D coordinate system with axes aligned with the rows and columns of the detector.
 
