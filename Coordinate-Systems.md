@@ -30,7 +30,11 @@ The camera frame is most intuitively specified by the azimuth and elevation of t
 
 # Image frame (IM)
 
-The image frame is a 2D coordinate system with axes aligned with the rows and columns of the detector.
+The image frame is a 2D coordinate system with axes aligned with the rows and columns of the detector. Coordinates are denoted (i,j); the origin is at the upper left corner of the image (when looking at the image in the conventional orientation). The finite extent of the pixels must be considered, so that formally the origin is at the upper left corner of the upper left pixel, with the lower right corner of that pixel having the coordinate (1,1) and the lower right corner of the lower right pixel having the coordinate (width, height). When an event is detected _in a certain pixel_, most often it is considered to lie at the coordinate of the pixel centre, which ends (.5,.5)
+
+## Conversion CAM - IM
+
+The transformation of positions in the CAM from to the IM frame is a projection defined by the projective model adopted for the camera. In general this will be a pinhole camera possibly with radial distortion.
 
 
 
