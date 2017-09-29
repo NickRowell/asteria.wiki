@@ -24,6 +24,10 @@ The translation is determined by the observers latitude, longitude and altitude,
 
 3D frame with origin at the projection centre of the camera; Z axis points along the boresight (perpendicular to the detector), and the X and Y axes lie in the image frame aligned with the 'left' and 'down' directions.
 
+## Conversion SEZ - CAM
+
+The camera frame is most intuitively specified by the azimuth and elevation of the camera boresight (the 'pointing' of the camera in the SEZ frame) and the roll angle about the boresight. The transformation can be computed by applying these rotations in the right order.
+
 # Image frame (IM)
 
 The image frame is a 2D coordinate system with axes aligned with the rows and columns of the detector.
